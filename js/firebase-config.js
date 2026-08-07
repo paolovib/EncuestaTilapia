@@ -4,12 +4,12 @@
 // Ver README.md para la guía paso a paso completa.
 
 window.firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID",
+  apiKey: "AIzaSyAsgpGranReqjzlSY8Jw1DTu-9k_WjKN_E",
+  authDomain: "encuesta-tilapia.firebaseapp.com",
+  projectId: "encuesta-tilapia",
+  storageBucket: "encuesta-tilapia.firebasestorage.app",
+  messagingSenderId: "797187938610",
+  appId: "1:797187938610:web:9d12e61e618cea99591f2b",
 };
 
 // Nombre de la colección de Firestore donde se guardan las respuestas.
