@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Admin — Encuesta Filetes de Tilapia</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- Pantalla de login -->
+<div class="wrap login-box" id="pantalla-login">
+  <div class="card">
+    <h2 style="margin-top:0;">🐟 Panel Admin</h2>
+    <p style="color: var(--texto-dim); font-size:0.9rem;">Encuesta de Satisfacción — Filetes de Tilapia</p>
+    <form id="form-login">
+      <label for="login-email">Correo</label>
+      <input type="email" id="login-email" required placeholder="admin@tuempresa.com" />
+      <label for="login-password">Contraseña</label>
+      <input type="password" id="login-password" required placeholder="••••••••" />
+      <p class="error-msg" id="login-error">Correo o contraseña incorrectos.</p>
+      <button type="submit" class="btn-primario" style="margin-top:16px;" id="btn-login">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Dashboard (oculto hasta iniciar sesión) -->
+<div class="wrap-ancho" id="pantalla-dashboard" style="display:none;">
+
+  <div class="admin-header">
+    <div>
+      <h1 style="margin:0 0 4px; font-size:1.4rem;">🐟 Dashboard — Encuesta Filetes de Tilapia</h1>
+      <p style="margin:0; color: var(--texto-dim); font-size:0.85rem;">Actualizando en tiempo real</p>
+    </div>
+    <div class="acciones">
+      <button class="btn-secundario" id="btn-qr">📱 QR / Link</button>
+      <button class="btn-secundario" id="btn-exportar">📥 Exportar Excel</button>
+      <button class="btn-secundario" id="btn-logout">Salir</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="valor" id="kpi-total">0</div>
+      <div class="etiqueta">Respuestas totales</div>
+    </div>
+    <div class="kpi">
+      <div class="valor" id="kpi-satisfaccion">—</div>
+      <div class="etiqueta">Satisfacción general promedio (de 5)</div>
+    </div>
+    <div class="kpi">
+      <div class="valor" id="kpi-nps">—</div>
+      <div class="etiqueta">NPS (recomendación)</div>
+    </div>
+    <div class="kpi">
+      <div class="valor" id="kpi-recompra">—</div>
+      <div class="etiqueta">Volverían a comprar</div>
+    </div>
+  </div>
+
+  <div class="graficas">
+    <div class="card"><h3>Satisfacción general</h3><canvas id="chart-satisfaccion_general"></canvas></div>
+    <div class="card"><h3>Sabor</h3><canvas id="chart-sabor"></canvas></div>
+    <div class="card"><h3>Frescura y color</h3><canvas id="chart-frescura_color"></canvas></div>
+    <div class="card"><h3>Empaque</h3><canvas id="chart-empaque"></canvas></div>
+    <div class="card"><h3>Precio</h3><canvas id="chart-precio"></canvas></div>
+    <div class="card"><h3>Calibre (2–3 oz)</h3><canvas id="chart-calibre"></canvas></div>
+    <div class="card"><h3>Cantidad por paquete</h3><canvas id="chart-cantidad_paquete"></canvas></div>
+    <div class="card"><h3>¿Volverían a comprar?</h3><canvas id="chart-recompra"></canvas></div>
+    <div class="card"><h3>NPS — Promotores / Pasivos / Detractores</h3><canvas id="chart-nps"></canvas></div>
+    <div class="card"><h3>¿Dónde compraste?</h3><canvas id="chart-donde_compraste"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">📋 Comentarios de mejora</h3>
+    <div id="lista-comentarios" style="font-size:0.9rem; color: var(--texto);"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Todas las respuestas</h3>
+    <div class="tabla-scroll">
+      <table class="tabla-respuestas" id="tabla-respuestas">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Satisfacción</th>
+            <th>Sabor</th>
+            <th>Frescura/Color</th>
+            <th>Calibre</th>
+            <th>Cantidad</th>
+            <th>Empaque</th>
+            <th>Precio</th>
+            <th>Recompra</th>
+            <th>NPS</th>
+            <th>Dónde compró</th>
+            <th>Mejora sugerida</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-respuestas-body">
+          <tr><td colspan="13" class="estado-carga">Cargando respuestas...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal QR -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0;">Comparte el formulario</h3>
+    <p style="font-size:0.85rem; color: var(--texto-dim);">Escanea el QR o copia el link para compartirlo con tus clientes.</p>
+    <canvas id="qr-canvas"></canvas>
+    <p style="font-size:0.8rem; word-break: break-all;" id="qr-link"></p>
+    <button class="btn-secundario" id="btn-copiar-link">📋 Copiar link</button>
+    <br /><br />
+    <button class="btn-secundario" id="btn-cerrar-qr">Cerrar</button>
+  </div>
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

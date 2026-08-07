@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Encuesta de Satisfacción — Filetes de Tilapia</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="hero">
+  <h1>🐟 Encuesta de Satisfacción</h1>
+  <p>¡Gracias por elegir nuestros filetes de tilapia! Tu opinión nos ayuda a ofrecer un mejor producto.</p>
+</header>
+
+<div class="wrap">
+
+  <form id="form-encuesta">
+
+    <div class="card">
+      <p class="pregunta"><span class="num">1.</span>¿Cómo calificarías tu satisfacción general con el producto?</p>
+      <div class="opciones" data-pregunta="satisfaccion_general" data-tipo="radio">
+        <label class="opcion"><input type="radio" name="satisfaccion_general" value="Excelente" required><span>Excelente</span></label>
+        <label class="opcion"><input type="radio" name="satisfaccion_general" value="Muy bueno"><span>Muy bueno</span></label>
+        <label class="opcion"><input type="radio" name="satisfaccion_general" value="Bueno"><span>Bueno</span></label>
+        <label class="opcion"><input type="radio" name="satisfaccion_general" value="Regular"><span>Regular</span></label>
+        <label class="opcion"><input type="radio" name="satisfaccion_general" value="Malo"><span>Malo</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">2.</span>¿Qué te pareció el sabor?</p>
+      <div class="opciones" data-pregunta="sabor">
+        <label class="opcion"><input type="radio" name="sabor" value="Excelente" required><span>Excelente</span></label>
+        <label class="opcion"><input type="radio" name="sabor" value="Muy bueno"><span>Muy bueno</span></label>
+        <label class="opcion"><input type="radio" name="sabor" value="Bueno"><span>Bueno</span></label>
+        <label class="opcion"><input type="radio" name="sabor" value="Regular"><span>Regular</span></label>
+        <label class="opcion"><input type="radio" name="sabor" value="Malo"><span>Malo</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">3.</span>¿Cómo calificas la frescura y el color del filete?</p>
+      <div class="opciones" data-pregunta="frescura_color">
+        <label class="opcion"><input type="radio" name="frescura_color" value="Excelente" required><span>Excelente</span></label>
+        <label class="opcion"><input type="radio" name="frescura_color" value="Muy bueno"><span>Muy bueno</span></label>
+        <label class="opcion"><input type="radio" name="frescura_color" value="Bueno"><span>Bueno</span></label>
+        <label class="opcion"><input type="radio" name="frescura_color" value="Regular"><span>Regular</span></label>
+        <label class="opcion"><input type="radio" name="frescura_color" value="Malo"><span>Malo</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">4.</span>¿El calibre (2–3 oz) fue adecuado para tus necesidades?</p>
+      <div class="opciones" data-pregunta="calibre">
+        <label class="opcion"><input type="radio" name="calibre" value="Sí, fue ideal" required><span>Sí, fue ideal</span></label>
+        <label class="opcion"><input type="radio" name="calibre" value="Muy pequeño"><span>Muy pequeño</span></label>
+        <label class="opcion"><input type="radio" name="calibre" value="Muy grande"><span>Muy grande</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">5.</span>¿Qué opinas de la cantidad de filetes por paquete?</p>
+      <div class="opciones" data-pregunta="cantidad_paquete">
+        <label class="opcion"><input type="radio" name="cantidad_paquete" value="Muy adecuada" required><span>Muy adecuada</span></label>
+        <label class="opcion"><input type="radio" name="cantidad_paquete" value="Adecuada"><span>Adecuada</span></label>
+        <label class="opcion"><input type="radio" name="cantidad_paquete" value="Poca cantidad"><span>Poca cantidad</span></label>
+        <label class="opcion"><input type="radio" name="cantidad_paquete" value="Demasiada cantidad"><span>Demasiada cantidad</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">6.</span>¿Cómo calificas el empaque?</p>
+      <div class="opciones" data-pregunta="empaque">
+        <label class="opcion"><input type="radio" name="empaque" value="Excelente" required><span>Excelente</span></label>
+        <label class="opcion"><input type="radio" name="empaque" value="Muy bueno"><span>Muy bueno</span></label>
+        <label class="opcion"><input type="radio" name="empaque" value="Bueno"><span>Bueno</span></label>
+        <label class="opcion"><input type="radio" name="empaque" value="Regular"><span>Regular</span></label>
+        <label class="opcion"><input type="radio" name="empaque" value="Malo"><span>Malo</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">7.</span>¿Consideras que el precio es?</p>
+      <div class="opciones" data-pregunta="precio">
+        <label class="opcion"><input type="radio" name="precio" value="Muy justo" required><span>Muy justo</span></label>
+        <label class="opcion"><input type="radio" name="precio" value="Justo"><span>Justo</span></label>
+        <label class="opcion"><input type="radio" name="precio" value="Algo caro"><span>Algo caro</span></label>
+        <label class="opcion"><input type="radio" name="precio" value="Muy caro"><span>Muy caro</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">8.</span>¿Volverías a comprar nuestros filetes?</p>
+      <div class="opciones" data-pregunta="recompra">
+        <label class="opcion"><input type="radio" name="recompra" value="Sí, definitivamente" required><span>Sí, definitivamente</span></label>
+        <label class="opcion"><input type="radio" name="recompra" value="Probablemente sí"><span>Probablemente sí</span></label>
+        <label class="opcion"><input type="radio" name="recompra" value="No estoy seguro(a)"><span>No estoy seguro(a)</span></label>
+        <label class="opcion"><input type="radio" name="recompra" value="Probablemente no"><span>Probablemente no</span></label>
+        <label class="opcion"><input type="radio" name="recompra" value="No"><span>No</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">9.</span>¿Qué tan probable es que recomiendes este producto a un familiar o amigo?</p>
+      <div class="escala-nps">
+        <label><input type="radio" name="nps" value="0" required><span>0</span></label>
+        <label><input type="radio" name="nps" value="1"><span>1</span></label>
+        <label><input type="radio" name="nps" value="2"><span>2</span></label>
+        <label><input type="radio" name="nps" value="3"><span>3</span></label>
+        <label><input type="radio" name="nps" value="4"><span>4</span></label>
+        <label><input type="radio" name="nps" value="5"><span>5</span></label>
+        <label><input type="radio" name="nps" value="6"><span>6</span></label>
+        <label><input type="radio" name="nps" value="7"><span>7</span></label>
+        <label><input type="radio" name="nps" value="8"><span>8</span></label>
+        <label><input type="radio" name="nps" value="9"><span>9</span></label>
+        <label><input type="radio" name="nps" value="10"><span>10</span></label>
+      </div>
+      <div class="escala-etiquetas">
+        <span>0 = Nada probable</span>
+        <span>10 = Totalmente probable</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="pregunta"><span class="num">10.</span>¿Qué podríamos mejorar? <span class="opcional">(opcional)</span></p>
+      <textarea name="mejora" rows="3" placeholder="Cuéntanos tu sugerencia..."></textarea>
+    </div>
+
+    <div class="card">
+      <p class="pregunta">Información adicional <span class="opcional">(opcional)</span></p>
+      <p class="pregunta" style="font-weight:500; font-size:0.9rem;">¿Dónde compraste el producto?</p>
+      <div class="opciones" data-pregunta="donde_compraste">
+        <label class="opcion"><input type="radio" name="donde_compraste" value="Supermercado"><span>Supermercado</span></label>
+        <label class="opcion"><input type="radio" name="donde_compraste" value="Tienda"><span>Tienda</span></label>
+        <label class="opcion"><input type="radio" name="donde_compraste" value="Pedido por WhatsApp"><span>Pedido por WhatsApp</span></label>
+        <label class="opcion"><input type="radio" name="donde_compraste" value="Otro"><span>Otro</span></label>
+      </div>
+      <input type="text" id="donde_compraste_otro" placeholder="Especifica dónde..." style="display:none;" />
+    </div>
+
+    <p class="error-msg" id="error-msg">Por favor responde todas las preguntas obligatorias antes de enviar.</p>
+
+    <button type="submit" class="btn-primario" id="btn-enviar">Enviar respuesta</button>
+  </form>
+
+  <div class="pantalla-exito" id="pantalla-exito" style="display:none;">
+    <div class="icono">✅</div>
+    <h2>¡Gracias por tu respuesta!</h2>
+    <p>Tu opinión ya fue registrada y nos ayuda mucho a mejorar.</p>
+  </div>
+
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/survey.js"></script>
+</body>
+</html>
